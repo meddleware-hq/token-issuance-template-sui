@@ -38,6 +38,9 @@ jobs:
 
       # The exact CLI version, so the build and the tests do not move under the package.
       - name: Install Sui CLI (testnet channel)
+        # An authenticated release lookup: the anonymous API limit is per runner IP and fails the job at random. The token is the job's read-only one.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           suiup install sui@testnet-v1.85.2
           suiup switch sui@testnet-v1.85.2
