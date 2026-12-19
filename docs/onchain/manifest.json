@@ -3,7 +3,7 @@
   "package": "@meddleware/token-issuance-template-sui",
   "slug": "token-issuance",
   "title": "Token Issuance",
-  "repository": "https://github.com/meddleware-org/token-issuance-template-sui",
+  "repository": "https://github.com/meddleware-hq/token-issuance-template-sui",
   "pages": [
     { "file": "overview.md", "title": "On-chain overview", "sites": ["docs", "dev"] },
     { "file": "user-guide.md", "title": "What your coin can do", "sites": ["docs"] },

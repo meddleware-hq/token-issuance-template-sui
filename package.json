@@ -6,13 +6,13 @@
   "author": "Meddleware <dev@meddleware.co.uk>",
   "license": "0BSD",
   "description": "Generic Sui coin template and deployment pipeline for generating immutable coin packages. Ships the Move source, generator scripts, and the text files consumed by downstream source generators.",
-  "homepage": "https://github.com/meddleware-org/token-issuance-template-sui#readme",
+  "homepage": "https://github.com/meddleware-hq/token-issuance-template-sui#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/meddleware-org/token-issuance-template-sui.git"
+    "url": "git+https://github.com/meddleware-hq/token-issuance-template-sui.git"
   },
   "bugs": {
-    "url": "https://github.com/meddleware-org/token-issuance-template-sui/issues"
+    "url": "https://github.com/meddleware-hq/token-issuance-template-sui/issues"
   },
   "publishConfig": {
     "access": "public"
