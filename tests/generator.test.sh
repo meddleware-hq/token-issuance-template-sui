@@ -181,7 +181,7 @@ cat > "$STUB_BIN/sui" <<'STUB'
 #!/usr/bin/env bash
 state="${STUB_STATE:?}"; echo "$*" >> "$state/calls"
 case "$1 ${2:-}" in
-  "--version "*) echo "sui 1.85.2-stub"; exit 0 ;;
+  "--version "*) echo "sui ${STUB_SUI_VERSION:?}-stub"; exit 0 ;;
   "client active-env") echo "${STUB_ENV:-testnet}"; exit 0 ;;
   "client active-address") echo "$STUB_TREASURY"; exit 0 ;;
   "client chain-identifier") echo "4c78adac"; exit 0 ;;
@@ -236,6 +236,8 @@ chmod +x "$STUB_BIN/sui" "$STUB_BIN/walrus"
 stub_env() {
   export STUB_STATE="$WORK/state-$1"; rm -rf "$STUB_STATE"; mkdir -p "$STUB_STATE"
   export STUB_PKG STUB_CAP STUB_TREASURY STUB_MODULE=mytoken STUB_STRUCT=MYTOKEN
+  # The stub CLI reports the version the shipped bytecode records, so the preflight's toolchain check passes on every pin.
+  STUB_SUI_VERSION="$(jq -r .toolchainVersion "$HERE/bytecode/build-info.json")"; export STUB_SUI_VERSION
   unset STUB_CAP_LOOKUP STUB_AFTER_BURN STUB_ENV
   export PATH="$STUB_BIN:$PATH"
 }
