@@ -252,7 +252,7 @@ bash scripts/build-bytecode.sh --check          # the shipped bytecode equals a 
 bash tests/generator.test.sh                    # 67 generator and deployment-script tests
 ```
 
-Release: bump `package.json`, push, tag `v<version>`; `npm-publish.yml` re-runs the Move CI on the tagged commit and publishes the template, scripts, bytecode and docs with npm trusted publishing.
+Release: bump `package.json`, push, tag `v<version>`; `npm-publish.yml` reads the green Move CI run of the tagged commit (and runs the Move CI only when there is none), then publishes the template, scripts, bytecode and docs with npm trusted publishing.
 Commit messages: one short line, no body, no trailer.
 
 ## Gotchas

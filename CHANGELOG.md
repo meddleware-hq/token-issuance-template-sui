@@ -5,6 +5,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- CI: a release reads the green CI result instead of running CI again.
+
 ## [1.0.17] - 2026-12-19
 
 ### Changed
