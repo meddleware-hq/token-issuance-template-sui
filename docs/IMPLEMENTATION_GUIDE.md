@@ -81,8 +81,7 @@ Before running `deploy_token.sh`, complete this checklist:
   - Format check: `0x` + 64 hex characters (use the script's format check).
 
 - [ ] **Active Sui Address** has sufficient balance.
-  - Mainnet: ~2–5 SUI (for all deployment transactions).
-  - Testnet: ~1 SUI (lower gas).
+  - At least 1.5 SUI on either network: the publish alone costs about 1.05 SUI (a fixed computation charge that does not follow the gas price, measured 2026-12-24) and `deploy_token.sh` sets a 1.5 SUI ceiling.
   - Check: `sui client balance --json | jq '.[] | select(.coinType == "0x2::sui::SUI") | .totalBalance'`.
 
 - [ ] **Active Sui Address** is the deployment account.
@@ -139,7 +138,7 @@ jq --version
 # Verify Sui is configured for testnet
 sui client active-env  # Should show "testnet"
 sui client active-address  # Should show a testnet address
-sui client balance  # Should show SUI balance (need ~1 SUI)
+sui client balance  # Should show SUI balance (need at least 1.5 SUI)
 ```
 
 ### Step 3: Run Deployment
@@ -408,8 +407,7 @@ Do you have finalized parameters and tested integration?
 **Prevention:**
 
 - Check balance before starting: `sui client balance`.
-- Mainnet: ensure ≥ 5 SUI.
-- Testnet: ensure ≥ 1 SUI.
+- Either network: ensure ≥ 1.5 SUI (the publish costs about 1.05 SUI).
 
 ### Mistake 4: Image Too Large or Unsupported Format
 

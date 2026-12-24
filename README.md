@@ -220,7 +220,7 @@ The script runs 8 phases, each with clear output and error handling:
 - Validates NETWORK is exactly "testnet" or "mainnet".
 - Verifies image file exists.
 - Validates TREASURY_ADDRESS format (0x + 64 hex chars).
-- Checks SUI balance; warns (does not abort) if < 1 SUI.
+- Checks SUI balance; warns (does not abort) if < 1.5 SUI (a publish costs about 1.05 SUI, and its gas ceiling is 1.5 SUI).
 - Prints configuration summary.
 
 #### Phase 2: Walrus Upload
@@ -251,7 +251,7 @@ The script runs 8 phases, each with clear output and error handling:
 
 #### Phase 6: Publish
 
-- Runs `sui client publish "$OUTPUT_DIR" --gas-budget 100000000 --json`.
+- Runs `sui client publish "$OUTPUT_DIR" --gas-budget "$PUBLISH_GAS_BUDGET" --json` (default 1500000000 MIST, 1.5 SUI: a ceiling, not the cost).
 - Parses the package ID and the objects `init` created from the JSON output: the TreasuryCap (none for a fixed supply), the initial supply `Coin<T>` (none for a zero supply), the MetadataCap (none for frozen metadata), the pending Currency and the UpgradeCap.
 - Aborts if what exists does not match the chosen policy.
 

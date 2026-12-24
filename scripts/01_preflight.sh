@@ -133,8 +133,9 @@ BALANCE=$(sui client balance --json 2>/dev/null \
 if [[ -z "$BALANCE" || "$BALANCE" == "null" ]]; then
     BALANCE="0"
 fi
-if (( BALANCE < 1000000000 )); then
-    echo "WARNING: SUI balance is $BALANCE MIST (< 1 SUI). You may not have enough gas for deployment." >&2
+# A publish costs about 1.05 SUI and deploy_token.sh sets a 1.5 SUI ceiling, which the balance must cover.
+if (( BALANCE < 1500000000 )); then
+    echo "WARNING: SUI balance is $BALANCE MIST (< 1.5 SUI). A publish costs about 1.05 SUI and its gas ceiling is 1.5 SUI." >&2
 fi
 
 echo "Configuration:"

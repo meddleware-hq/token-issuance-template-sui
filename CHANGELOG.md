@@ -5,6 +5,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- `deploy_token.sh` published with a 0.1 SUI gas budget, below the about 1.05 SUI a publish now costs on testnet and mainnet alike, so it failed with InsufficientGas: the budget is `PUBLISH_GAS_BUDGET` (default 1.5 SUI), and the preflight warns below 1.5 SUI (workspace FU-0368).
+
 ### Changed
 
 - CI: the green-CI read is pinned to the web-foundation commit that refuses a tag on a commit that is not on main, even when the CI fallback would pass (workspace FU-0361).

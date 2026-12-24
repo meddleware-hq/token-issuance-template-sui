@@ -23,6 +23,9 @@ set -euo pipefail
 #   TOKEN_INITIAL_SUPPLY       whole tokens minted at publish (default 0); sent to TREASURY_ADDRESS
 #   TOKEN_SUPPLY_POLICY        "mintable" (default; the TreasuryCap goes to TREASURY_ADDRESS) or "fixed"
 #   TOKEN_METADATA_POLICY      "updatable" (default; the MetadataCap goes to TREASURY_ADDRESS with the TreasuryCap) or "frozen"
+#   PUBLISH_GAS_BUDGET         gas ceiling of the publish in MIST (default 1500000000, 1.5 SUI): a ceiling, not the cost.
+#                              Since protocol 1.8x a publish pays a fixed computation charge of about 1.03 SUI on testnet and
+#                              mainnet alike (about 1.05 SUI in all, dry runs of 2026-12-24), so the old 0.1 SUI failed with InsufficientGas.
 #
 # Usage:
 #   TOKEN_PACKAGE_NAME=my_token TOKEN_MODULE_NAME=mytoken TOKEN_STRUCT_NAME=MYTOKEN \
@@ -53,6 +56,13 @@ set -euo pipefail
 # once so "007" and "7" mean the same everywhere below.
 TOKEN_INITIAL_SUPPLY="$(printf '%s' "${TOKEN_INITIAL_SUPPLY:-0}" | sed 's/^0*//')"
 TOKEN_INITIAL_SUPPLY="${TOKEN_INITIAL_SUPPLY:-0}"
+
+# The publish's gas ceiling: refuse anything but a whole number of MIST before the expensive steps run.
+PUBLISH_GAS_BUDGET="${PUBLISH_GAS_BUDGET:-1500000000}"
+if ! [[ "$PUBLISH_GAS_BUDGET" =~ ^[1-9][0-9]*$ ]]; then
+    echo "ERROR: PUBLISH_GAS_BUDGET must be a whole number of MIST (got '$PUBLISH_GAS_BUDGET')" >&2
+    exit 1
+fi
 
 # Locate script directory
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -192,7 +202,7 @@ record() { # <KEY> <value> — set KEY in the record
     fi
 }
 
-PUBLISH_OUTPUT=$(sui client publish "$OUTPUT_DIR" --gas-budget 100000000 --json)
+PUBLISH_OUTPUT=$(sui client publish "$OUTPUT_DIR" --gas-budget "$PUBLISH_GAS_BUDGET" --json)
 echo "$PUBLISH_OUTPUT"
 
 # Parse package ID, then the capabilities by their EXACT types (never by substring).
